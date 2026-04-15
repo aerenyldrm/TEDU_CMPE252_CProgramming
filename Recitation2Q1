@@ -1,1 +1,28 @@
+#include <stdio.h>
 
+int sumOfRange(int minimum, int maximum);
+
+int main(void)
+{
+    int minimum, maximum;
+
+    printf("Enter the first number: ");
+    scanf("%d", &minimum);
+
+    printf("Enter the second number: ");
+    scanf("%d", &maximum);
+
+    printf("Numbers are:\n");
+    sumOfRange(minimum, maximum);
+    
+    printf("\nThe sum of numbers from %d to %d : %d\n", minimum, maximum, sumOfRange(minimum, maximum));
+}
+
+int sumOfRange(int minimum, int maximum)
+{
+    printf("%d ", minimum);
+
+    if(minimum == maximum) return minimum;
+
+    return minimum + sumOfRange(minimum + 1, maximum);
+}
